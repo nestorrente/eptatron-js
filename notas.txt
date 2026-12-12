@@ -1,0 +1,74 @@
+Puntuación:
+
+	[NR] New Row (Nueva Fila):
+
+		Se llama así a la aparición de una nueva fila de bloques ocultos cada 10 turnos.
+
+		Tiene múltiples efectos, que serán explicados en las secciones PB, CR y GC.
+
+	[PB] Points by Blocks (Puntos por Bloques):
+
+		Cuando en un turno (una colocación de bloque) se eliminan bloques en varias vueltas (la acción de "eliminar y recolocar" se considera una vuelta), la puntuación se calcula así:
+
+			Sumatorio(1->N) { b_n * n }
+
+			donde:
+				N = Número total de vueltas
+				b_n = Número de bloques eliminados en la vuelta n
+				n = Índice de la vuelta actual
+
+		* Efecto NR:
+
+			La aparición de una NR cuenta como una vuelta en la que no se elimina ningún bloque. Es decir, si se elimina 1 bloque, después aparece la NR, y después se eliminan 2 bloques, la puntuación sería: 1*1 + 0*2 + 2*3 = 7.
+
+	[CR] Chain Reaction (Reacción en Cadena):
+
+		La CR se produce cuando suceden 3 o más vueltas en un solo turno (salvo que suceda un GC), y sus puntos se calculan así:
+
+			N * 2
+
+			donde:
+				N = Número total de vueltas
+
+		* Efecto NR:
+
+			Antes de la aparición de una NR, tendrá lugar una CR si ya se han sucedido 3 o más vueltas. Después de la aparición de la NR, el contador de vueltas para la CR es reiniciado, de modo que han de darse otras 3 vueltas para provocar otra CR (que será independiente de la anterior).
+
+	[GC] Grid Cleaned (Rejilla Limpiada):
+
+		Un GC se produce cuando tras un turno el escenario queda completamente vacío (todos sus bloques han explotado), salvo que el escenario ya estuviese vacío antes del inicio del turno. Sus puntos se calculan así:
+
+			B * 2
+
+			donde:
+				B = Número total de bloques eliminados (es posible que los cambios de estado de los bloques también cuenten)
+
+		Cuando se produce un GC de 3 o más turnos, no se produce una CR.
+
+		* Efecto NR:
+
+			De darse la aparición de una nueva fila, el GC no sucede, puesto que el escenario no queda vacío al final del turno.
+
+Colores bloques:
+
+	1 - #DA4446
+	2 - #F2A448
+	3 - #FCCB6A
+	4 - #77BF98
+	5 - #0C77B2
+	6 - #3A538A
+	7 - #A2537B
+
+Probabilidades:
+
+	Cuando aparece un nuevo bloque, éste puede ser:
+
+		- Bomba: 4% (rand < 0.04).
+		- Lock: 8% (rand < 0.12, porque son 0.08 más los 0.04 de antes).
+		- En el resto de casos es un número sin bloquear.
+
+		Todos los números tienen la misma probabilidad (hace un rand*7+1).
+
+Mejoras:
+
+	Los bloques de la nueva fila (los bloqueados) podrían pertenecer todos a un mismo contenedor, de modo que sea éste el que tenga la animación. Esto evita hacer cálculos sobre varios objetos y que se pueda ver que no van al mismo ritmo en navegadores lentos.
