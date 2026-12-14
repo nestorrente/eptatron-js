@@ -19,25 +19,9 @@
 
 		<canvas id="stage" class="center-page" width="900" height="1500"></canvas>
 
-		<script type="text/javascript" src="js/lib/basics-1.3.1.js"></script>
-
-		<script type="text/javascript" src="js/lib/howler-1.1.26.min.js"></script>
-
-		<script type="text/javascript" src="js/lib/ocanvas-2.8.3.min.js"></script>
-		<script type="text/javascript" src="js/ocanvas-rounded-square.js"></script>
-
-		<script type="text/javascript" src="js/config.js"></script>
-
-		<script type="text/javascript" src="js/lang.js"></script>
-		<script type="text/javascript" src="js/lang/en.js"></script>
-
-		<script type="text/javascript" src="js/model.js"></script>
-		<script type="text/javascript" src="js/gui.js"></script>
-		<script type="text/javascript" src="js/scenes/game.js"></script>
-
-		<script type="text/javascript" src="js/eptatron.js"></script>
-
-		<!--<script>WebfontPreloader(['fonts/EptatronJS.eot', 'fonts/EptatronJS.svg', 'fonts/EptatronJS.ttf', 'fonts/EptatronJS.woff'], function() { /* TO-DO when fonts loaded */ });</script>-->
+		<!-- oCanvas requires a classic script because it is not strict-mode compatible. -->
+		<script src="%BASE_URL%js/lib/ocanvas-2.8.3.min.js"></script>
+		<script type="module" src="/js/main.js"></script>
 
 	</body>
 
